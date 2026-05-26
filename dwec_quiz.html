@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DWEC Quiz — Matrix Edition</title>
+  <link rel="stylesheet" href="dwec_quiz.css">
+</head>
+<body>
+
+  <canvas id="matrix"></canvas>
+
+  <div class="app">
+
+    <header class="header">
+      <div class="logo">D<span>W</span>E<span>C</span> <em>// QUIZ</em></div>
+      <div class="header-sub">Desarrollo Web en Entorno Cliente · UF1–UF7 + Extras</div>
+    </header>
+
+    <section class="panel">
+
+      <div class="row-filters">
+        <div class="filter-group">
+          <div class="filter-label">// UF</div>
+          <div class="uf-buttons" id="ufButtons">
+            <button class="uf-btn active" data-uf="ALL">TODAS</button>
+            <button class="uf-btn" data-uf="UF1">UF1</button>
+            <button class="uf-btn" data-uf="UF2">UF2</button>
+            <button class="uf-btn" data-uf="UF3">UF3</button>
+            <button class="uf-btn" data-uf="UF4">UF4</button>
+            <button class="uf-btn" data-uf="UF5">UF5</button>
+            <button class="uf-btn" data-uf="UF6">UF6</button>
+            <button class="uf-btn" data-uf="UF7">UF7</button>
+            <button class="uf-btn" data-uf="EXT">EXTRAS</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-label">// PREGUNTAS</div>
+          <div class="size-buttons" id="sizeButtons">
+            <button class="size-btn" data-n="10">10</button>
+            <button class="size-btn" data-n="20">20</button>
+            <button class="size-btn active" data-n="30">30</button>
+            <button class="size-btn" data-n="40">40</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat"><span class="sv" id="statTotal">—</span><span class="sl">BANCO</span></div>
+        <div class="stat"><span class="sv" id="statPending">—</span><span class="sl">PENDIENTES</span></div>
+        <div class="stat"><span class="sv green" id="statCorrect">0</span><span class="sl">ACIERTOS</span></div>
+        <div class="stat"><span class="sv red" id="statWrong">0</span><span class="sl">FALLOS</span></div>
+        <div class="stat"><span class="sv yellow" id="statPenalty">0</span><span class="sl">PENALIZ.</span></div>
+        <div class="stat"><span class="sv bright" id="statGrade">—</span><span class="sl">NOTA /4</span></div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn-main" id="btnStart">[ INICIAR TEST ]</button>
+        <button class="btn-sec" id="btnReset">[ REINICIAR PROGRESO ]</button>
+      </div>
+
+    </section>
+
+    <section class="quiz-wrap" id="quizWrap">
+
+      <div class="quiz-empty" id="quizEmpty">
+        <div class="empty-glyph">_</div>
+        <div class="empty-msg">Selecciona UF y pulsa <strong>[ INICIAR TEST ]</strong></div>
+      </div>
+
+      <div class="quiz-active" id="quizActive" style="display:none">
+        <div class="q-header">
+          <span class="q-badge" id="qBadge">UF1</span>
+          <span class="q-prog" id="qProg">1 / 30</span>
+          <div class="pbar"><div class="pfill" id="pfill"></div></div>
+        </div>
+        <div class="q-text" id="qText"></div>
+        <div class="options" id="options"></div>
+        <div class="feedback" id="feedback" style="display:none"></div>
+        <div class="nav-row">
+          <button class="btn-main" id="btnNext" disabled>[ SIGUIENTE ]</button>
+          <button class="btn-ghost" id="btnEnd">[ TERMINAR ]</button>
+        </div>
+      </div>
+
+      <div class="quiz-result" id="quizResult" style="display:none">
+        <div class="result-grade" id="resultGrade"></div>
+        <div class="result-detail" id="resultDetail"></div>
+        <div class="result-actions">
+          <button class="btn-main" id="btnNewTest">[ NUEVO TEST ]</button>
+          <button class="btn-sec" id="btnShowErrors">[ VER ERRORES ]</button>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="errors-panel" id="errorsPanel" style="display:none">
+      <div class="errors-hdr">
+        <span class="filter-label">// ERRORES DE ESTE TEST</span>
+        <button class="btn-ghost" id="btnCloseErrors">[ CERRAR ]</button>
+      </div>
+      <div class="errors-list" id="errorsList"></div>
+    </section>
+
+  </div>
+
+  <script src="dwec_quiz.js"></script>
+</body>
+</html>
